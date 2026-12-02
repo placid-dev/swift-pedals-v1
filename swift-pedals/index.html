@@ -101,6 +101,26 @@
   .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:150px 0 0;overflow:hidden;background:var(--ink)}
   .hero-bg{position:absolute;inset:0;z-index:0}
   .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 42%;transform:scale(1.04)}
+  /* Typographic hero — used while the shop has no wide landscape photo on its listing */
+  .hero-bg--type{
+    background:
+      radial-gradient(1100px 620px at 78% 8%, rgba(214,106,58,.30), transparent 62%),
+      radial-gradient(900px 520px at 8% 92%, rgba(46,120,96,.34), transparent 60%),
+      linear-gradient(160deg,#0b1512 0%,#101d18 46%,#0a1210 100%);
+  }
+  .hero-bg--type::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      repeating-linear-gradient(115deg, rgba(255,255,255,.045) 0 1px, transparent 1px 46px),
+      repeating-linear-gradient(25deg, rgba(255,255,255,.03) 0 1px, transparent 1px 46px);
+    mask-image:radial-gradient(120% 90% at 50% 40%, #000 30%, transparent 78%);
+    -webkit-mask-image:radial-gradient(120% 90% at 50% 40%, #000 30%, transparent 78%);
+  }
+  .hero-bg--type::after{
+    content:"";position:absolute;right:-6%;bottom:-14%;width:min(58vw,760px);aspect-ratio:1;
+    border-radius:50%;border:1px solid rgba(255,255,255,.10);
+    box-shadow:0 0 0 60px rgba(255,255,255,.022), 0 0 0 130px rgba(255,255,255,.014);
+  }
   .hero-bg::after{
     content:"";position:absolute;inset:0;
     background:linear-gradient(180deg,rgba(9,16,13,.72) 0%,rgba(9,16,13,.28) 34%,rgba(9,16,13,.72) 74%,rgba(9,16,13,.96) 100%);
@@ -265,6 +285,17 @@
   .g-item:hover span{opacity:1;transform:none}
   .g-1{grid-column:span 2;grid-row:span 2}
   .g-4{grid-column:span 2}
+  /* Honest placeholder tiles — the listing has no public photo for these */
+  .g-empty{
+    display:flex;align-items:center;justify-content:center;text-decoration:none;
+    background:linear-gradient(150deg,#12211c,#0d1815);
+    border:1px dashed rgba(255,255,255,.16);
+  }
+  .g-empty-in{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:18px}
+  .g-empty-in svg{width:30px;height:30px;stroke:var(--clay);opacity:.9}
+  .g-empty-in b{color:#fff;font-size:.86rem;font-weight:700;letter-spacing:.01em}
+  .g-empty-in em{color:rgba(255,255,255,.55);font-size:.72rem;font-style:normal;letter-spacing:.04em}
+  .g-empty:hover{border-color:rgba(214,106,58,.55);background:linear-gradient(150deg,#16281f,#0f1c17)}
 
   /* ---------- Booking ---------- */
   .booking{background:var(--ink);color:#fff;position:relative;overflow:hidden}
@@ -426,9 +457,7 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero" id="top">
-  <div class="hero-bg">
-    <img src="images/hero.jpg" alt="Mountain biker riding a forest trail" fetchpriority="high">
-  </div>
+  <div class="hero-bg" aria-hidden="true"><img src="images/photo-2.webp" alt=""></div>
   <div class="hero-inner">
     <div class="wrap">
       <div class="hero-badge">
@@ -482,7 +511,7 @@
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
         View All
       </a>
-      <a class="action" href="https://share.google/08gNFbuBf6zk5Bt27" target="_blank" rel="noopener">
+      <a class="action" href="tel:+254758560290">
         <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
         Call
       </a>
@@ -490,7 +519,7 @@
         <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
         Directions
       </a>
-      <a class="action" href="https://wa.me/?text=Hi%20Swift%20Pedals%2C%20I%27d%20like%20to%20book%20a%20mountain%20bike." target="_blank" rel="noopener">
+      <a class="action" href="https://wa.me/254758560290?text=Hi%20Swift%20Pedals%2C%20I%27d%20like%20to%20book%20a%20mountain%20bike." target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20.5l1.8-5.2A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8.5 8.5c0 3.5 3 6.5 6.5 6.5"/></svg>
         WhatsApp
       </a>
@@ -549,7 +578,7 @@
       </ul>
     </div>
     <div class="about-media reveal">
-      <img src="images/shop.jpg" alt="Mountain bikes lined up inside the Swift Pedals shop">
+      <img src="images/photo-5.webp" alt="The Swift Pedals shop front at Kasten, Egerton University, with purple mountain bikes lined up outside the door">
       <div class="float-card">
         <div class="num">4.9</div>
         <div class="lbl">Rated by<br>108 riders</div>
@@ -617,7 +646,7 @@
 <section class="section sales" id="sales">
   <div class="wrap sales-grid">
     <div class="sales-media reveal">
-      <img src="images/detail.jpg" alt="Close-up detail of a mountain bike">
+      <img src="images/photo-1.webp" alt="A row of mountain bikes from the Swift Pedals fleet lined up and ready to rent or buy">
       <span class="tag">Bikes for sale</span>
     </div>
     <div class="sales-copy reveal">
@@ -653,7 +682,7 @@
           <p>Honest guidance for commuters, students and casual riders.</p>
         </div>
       </div>
-      <a href="https://wa.me/?text=Hi%20Swift%20Pedals%2C%20I%27m%20interested%20in%20buying%20a%20bike." target="_blank" rel="noopener" class="btn btn--primary">
+      <a href="https://wa.me/254758560290?text=Hi%20Swift%20Pedals%2C%20I%27m%20interested%20in%20buying%20a%20bike." target="_blank" rel="noopener" class="btn btn--primary">
         Ask what's in stock
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
@@ -766,14 +795,14 @@
     <div class="section-head reveal">
       <span class="eyebrow">Gallery</span>
       <h2>Inside the shop &amp; out on the trail</h2>
-      <p>Bikes on the stand, bikes in the hills — this is what a Swift Pedals ride looks like.</p>
+      <p>Real photos from the shop and from our rides out past Njoro — the fleet, the crew and the roads we ride.</p>
     </div>
     <div class="gallery-grid">
-      <div class="g-item g-1 reveal"><img src="images/trail.jpg" alt="Rider on a rocky forest trail"><span>The trail</span></div>
-      <div class="g-item reveal"><img src="images/interior.jpg" alt="Bike shop interior with mountain bikes on display"><span>In store</span></div>
-      <div class="g-item reveal"><img src="images/mechanic.jpg" alt="Mechanic servicing a bicycle"><span>Workshop</span></div>
-      <div class="g-item g-4 reveal"><img src="images/hero.jpg" alt="Mountain biker riding through forest"><span>Ride day</span></div>
-      <div class="g-item reveal"><img src="images/detail.jpg" alt="Mountain bike wheel and frame detail"><span>Bike detail</span></div>
+      <div class="g-item g-1 reveal"><img src="images/photo-2.webp" alt="A group of Swift Pedals riders posing with their mountain bikes on the road out of Elburgon"><span>The crew on the road</span></div>
+      <div class="g-item reveal"><img src="images/photo-3.webp" alt="Two riders on Swift Pedals mountain bikes climbing a paved road through the hills near Njoro"><span>Climbing out of Njoro</span></div>
+      <div class="g-item reveal"><img src="images/photo-4.webp" alt="A group of riders fixing and checking their bikes together beside the railway line"><span>Wrenching on the trail</span></div>
+      <div class="g-item reveal"><img src="images/photo-5.webp" alt="The Swift Pedals shop front with purple mountain bikes parked outside"><span>The shop at Kasten</span></div>
+      <div class="g-item reveal"><img src="images/photo-1.webp" alt="Mountain bikes from the Swift Pedals fleet lined up in a row"><span>The fleet</span></div>
     </div>
   </div>
 </section>
@@ -858,7 +887,7 @@
         <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
         <div>
           <div class="lbl">Hours</div>
-          <div class="val">Rental desk hours follow the campus term —<br>message us to confirm today's opening times.</div>
+          <div class="val">Open 24 hours, every day<br>Rentals and sales at the Kasten shop.</div>
         </div>
       </div>
       <div class="info-row">
@@ -872,7 +901,7 @@
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></div>
         <div>
           <div class="lbl">Call &amp; WhatsApp</div>
-          <div class="val">Reach us through our <a href="https://share.google/08gNFbuBf6zk5Bt27" target="_blank" rel="noopener">Google listing</a> or <a href="https://wa.me/?text=Hi%20Swift%20Pedals%21" target="_blank" rel="noopener">WhatsApp</a>.</div>
+          <div class="val"><a href="tel:+254758560290">0758 560 290</a> &middot; <a href="tel:+254739221698">0739 221 698</a><br><a href="https://wa.me/254758560290?text=Hi%20Swift%20Pedals%21" target="_blank" rel="noopener">Message us on WhatsApp</a></div>
         </div>
       </div>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">
@@ -884,7 +913,6 @@
       </div>
     </div>
     <div class="map-card reveal">
-      <img src="images/interior.jpg" alt="Swift Pedals shop interior">
       <div class="inner">
         <div class="pin"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
         <h3>Kasten, Egerton University</h3>
@@ -927,7 +955,7 @@
         <h5>Ride with us</h5>
         <ul>
           <li><a href="#book">Book a bike</a></li>
-          <li><a href="https://wa.me/?text=Hi%20Swift%20Pedals%21" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="https://wa.me/254758560290?text=Hi%20Swift%20Pedals%21" target="_blank" rel="noopener">WhatsApp</a></li>
           <li><a href="https://instagram.com/swift_pedals" target="_blank" rel="noopener">Instagram</a></li>
           <li><a href="https://share.google/08gNFbuBf6zk5Bt27" target="_blank" rel="noopener">Google listing</a></li>
         </ul>
@@ -947,7 +975,7 @@
         <a href="https://instagram.com/swift_pedals" target="_blank" rel="noopener" aria-label="Instagram">
           <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
         </a>
-        <a href="https://wa.me/?text=Hi%20Swift%20Pedals%21" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <a href="https://wa.me/254758560290?text=Hi%20Swift%20Pedals%21" target="_blank" rel="noopener" aria-label="WhatsApp">
           <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20.5l1.8-5.2A8.4 8.4 0 1 1 21 11.5Z"/></svg>
         </a>
         <a href="https://share.google/08gNFbuBf6zk5Bt27" target="_blank" rel="noopener" aria-label="Google Maps">
@@ -1074,7 +1102,7 @@
     ];
     if (notes) lines.push('Notes: ' + notes);
 
-    var url = 'https://wa.me/?text=' + encodeURIComponent(lines.join('\n'));
+    var url = 'https://wa.me/254758560290?text=' + encodeURIComponent(lines.join('\n'));
     window.open(url, '_blank', 'noopener');
     showToast('Opening WhatsApp with your booking…');
   });

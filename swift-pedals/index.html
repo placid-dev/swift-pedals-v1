@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Swift Pedals — Mountain Bike Rental &amp; Sales in Njoro</title>
-<meta name="description" content="Swift Pedals is a mountain bike rental and sales shop at Kasten, Egerton University, Njoro. Rentals from KES 50 per hour, quality bikes for sale, rated 4.9 from 108 reviews.">
+<meta name="description" content="Swift Pedals is a cycling, bike hire, sales and adventure community at Kasten, Egerton University, Njoro. Ride together, explore together, create unforgettable memories. Rentals from KES 50 per hour, rated 4.9 from 108 reviews.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -143,6 +143,24 @@
   .hero-meta .v{font-size:.78rem;color:rgba(255,255,255,.6);margin-top:6px;letter-spacing:.02em}
   .stars{display:inline-flex;gap:2px;color:#f5b942}
   .stars svg{width:15px;height:15px;fill:currentColor}
+
+  /* ---------- Developer contact ---------- */
+  .devbar{background:var(--ink);color:#fff;border-top:1px solid rgba(255,255,255,.1)}
+  .devbar-inner{
+    display:flex;align-items:center;justify-content:space-between;gap:18px 28px;flex-wrap:wrap;
+    padding:18px 0;
+  }
+  .devbar-copy{display:flex;align-items:center;gap:14px;min-width:0}
+  .devbar-icon{
+    width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+  }
+  .devbar-icon svg{width:19px;height:19px;stroke:var(--clay);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .devbar-copy p{font-size:.86rem;color:rgba(255,255,255,.72);line-height:1.45}
+  .devbar-copy p strong{color:#fff;font-weight:700}
+  .devbar-copy p span{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45);font-weight:700;margin-bottom:2px}
+  .devbar .btn{padding:12px 22px;font-size:.82rem}
+  .devbar .btn svg{width:16px;height:16px}
 
   /* ---------- Action bar ---------- */
   .actionbar{background:var(--forest);position:relative;z-index:3}
@@ -389,6 +407,7 @@
     .actionbar-inner{grid-template-columns:repeat(4,1fr)}
     .action:nth-child(4){border-right:0}
     .action:nth-child(n+5){border-top:1px solid rgba(255,255,255,.09)}
+    .devbar-inner{padding:16px 0}
   }
   @media(max-width:820px){
     .nav-links{display:none}
@@ -417,6 +436,8 @@
     .gallery-grid{grid-auto-rows:150px}
     .hero-actions .btn{flex:1 1 100%}
     .rating-block{width:100%}
+    .devbar-inner{flex-direction:column;align-items:flex-start;gap:14px}
+    .devbar .btn{width:100%}
   }
   @media(prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
@@ -457,17 +478,18 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero" id="top">
-  <div class="hero-bg" aria-hidden="true"><img src="images/photo-2.webp" alt=""></div>
+  <div class="hero-bg" aria-hidden="true"><img src="images/hero-shop.webp" alt="The Swift Pedals shop front at Kasten, Egerton University, with mountain bikes parked outside"></div>
   <div class="hero-inner">
     <div class="wrap">
       <div class="hero-badge">
         <span class="dot"></span>
         Open on campus · Kasten, Egerton University
       </div>
-      <h1>Ride Njoro.<em>Own the trail.</em></h1>
+      <h1>Ride more.<em>Worry less.</em></h1>
       <p class="hero-lead">
-        Well-maintained mountain bikes for rent and for sale — right beside Egerton University.
-        Hourly from KES 50, daily for the long rides, and a team that keeps every bike trail-ready.
+        Your adventure starts here. Swift Pedals is a cycling, bike hire, sales and adventure community
+        at Kasten, Egerton University — bringing together people who love riding, exploring, fitness
+        and making unforgettable memories. Hourly from KES 50, daily for the long rides.
       </p>
       <div class="hero-actions">
         <a href="#book" class="btn btn--primary">
@@ -502,6 +524,27 @@
     </div>
   </div>
 </section>
+
+<!-- ============ DEVELOPER CONTACT ============ -->
+<div class="devbar">
+  <div class="wrap">
+    <div class="devbar-inner">
+      <div class="devbar-copy">
+        <span class="devbar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>
+        </span>
+        <p>
+          <span>Website by the developer</span>
+          <strong>Need a site like this?</strong> Chat with the developer on WhatsApp.
+        </p>
+      </div>
+      <a class="btn btn--primary" href="https://wa.me/254115556674?text=Hi%2C%20I%27d%20like%20to%20talk%20about%20a%20website%20for%20my%20business." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20.5l1.8-5.2A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8.5 8.5c0 3.5 3 6.5 6.5 6.5"/></svg>
+        Chat on WhatsApp
+      </a>
+    </div>
+  </div>
+</div>
 
 <!-- ============ ACTION BAR ============ -->
 <div class="actionbar">
@@ -552,15 +595,16 @@
   <div class="wrap about-grid">
     <div class="about-copy reveal">
       <span class="eyebrow">The shop</span>
-      <h2>Built for campus.<br>Ready for the trail.</h2>
+      <h2>Ride together.<br>Explore together.</h2>
       <p>
-        Swift Pedals sits at <strong>Kasten, right beside Egerton University in Njoro</strong> — close enough
-        to grab a bike between lectures, far enough to disappear into the hills for an afternoon.
+        Swift Pedals sits at <strong>Kasten, right beside Egerton University in Njoro</strong> — and it's
+        more than a bike shop. We're a cycling, bike hire, sales and adventure community, bringing together
+        people who love riding, exploring, fitness and making unforgettable memories.
       </p>
       <p>
         We rent out durable mountain bikes on flexible hourly and daily terms, and sell quality bicycles
         at prices that make sense for students and the local riding community. Every bike that leaves the
-        stand has been checked, tuned and ridden.
+        stand has been checked, tuned and ridden — so you can ride more and worry less.
       </p>
       <ul class="about-points">
         <li>
@@ -573,7 +617,7 @@
         </li>
         <li>
           <span class="tick"><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg></span>
-          <span>Friendly, professional staff<small>We'll match you to the right bike and set the saddle before you roll out.</small></span>
+          <span>Friendship &amp; teamwork<small>Respect everyone, ride responsibly, support one another \u2014 that's the rule on every ride.</small></span>
         </li>
       </ul>
     </div>
@@ -694,20 +738,20 @@
 <section class="section why">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="eyebrow">Why riders come back</span>
-      <h2>Good bikes. Straight answers.</h2>
-      <p>What 108 reviewers keep mentioning, in their own words.</p>
+      <span class="eyebrow">What we do</span>
+      <h2>Ride more.<br>Worry less.</h2>
+      <p>Bike hire and sales, adventure rides, group cycling, nature exploration, friendship, fitness and new destinations \u2014 what 108 reviewers keep mentioning, in their own words.</p>
     </div>
     <div class="why-grid">
       <div class="why-card reveal">
         <div class="ic"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M5.5 17.5 9 9h5l4.5 8.5M9 9h6M14 9l-1.5-3H10"/></svg></div>
         <h3>Bikes that hold up</h3>
-        <p>Riders consistently note the bikes are well-maintained and handle longer distances smoothly — no mechanical issues, no mid-ride surprises.</p>
+        <p>Riders consistently note the bikes are well-maintained and handle longer distances smoothly — no mechanical issues, no mid-ride surprises. Ride more, worry less.</p>
       </div>
       <div class="why-card reveal">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
-        <h3>Friendly, professional staff</h3>
-        <p>Reviewers highlight a welcoming setup — whether you're a daily campus commuter or a casual rider out to unwind.</p>
+        <h3>Friendship &amp; teamwork</h3>
+        <p>Reviewers highlight a welcoming setup — whether you're a daily campus commuter or a casual rider out to unwind. Respect everyone, ride responsibly, support one another.</p>
       </div>
       <div class="why-card reveal">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
@@ -940,7 +984,7 @@
             <span class="brand-sub">Njoro · Egerton</span>
           </span>
         </a>
-        <p class="footer-about">Mountain bike rental and sales at Kasten, Egerton University. Rentals from KES 50 per hour, quality bikes for sale, and a team that keeps them trail-ready.</p>
+        <p class="footer-about">A cycling, bike hire, sales and adventure community at Kasten, Egerton University. Ride together, explore together, create unforgettable memories. Rentals from KES 50 per hour.</p>
       </div>
       <div>
         <h5>Explore</h5>

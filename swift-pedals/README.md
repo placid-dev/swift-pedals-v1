@@ -78,5 +78,5 @@ Since this is a zero-dependency static project, no build step or package install
 
 ## 👨‍💻 Author
 
-Built by **[Your Name]** — Computer Science Student & Freelance Web Developer.  
+Built by Edwin Kitonga — Computer Science Student & Freelance Web Developer.  
 * [GitHub](https://github.com)

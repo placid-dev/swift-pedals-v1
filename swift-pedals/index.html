@@ -1,6 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><script data-tmly-media-guard="1">(function(){"use strict";
+var T=window.__tmly||(window.__tmly=(function(){
+var o={},n=String(window.name||"");
+if(n.slice(0,5)==="tmly:"){n.slice(5).split("&").forEach(function(kv){
+var i=kv.indexOf("=");if(i>0){o[kv.slice(0,i)]=kv.slice(i+1)}})}
+return o})());
+if(T.presentation!=="preview"){return}
+var K="tmly:media-muted:"+String(location.pathname).replace(/[^/]*$/,"");
+var muted=false;try{muted=localStorage.getItem(K)==="1"}catch(e){}
+var gestured=false;
+["pointerdown","mousedown","keydown","touchstart"].forEach(function(t){
+document.addEventListener(t,function(){gestured=true},{capture:true,passive:true})});
+function remember(m){muted=m;try{m?localStorage.setItem(K,"1"):localStorage.removeItem(K)}catch(e){}}
+function announcePaused(el){try{el.dispatchEvent(new Event("pause"))}catch(e){}}
+function harden(el){
+el.autoplay=false;el.removeAttribute("autoplay");
+if(el.getAttribute("preload")==="auto"){el.setAttribute("preload","none")}
+if(muted){el.muted=true}
+if(!gestured&&!el.paused){try{el.pause()}catch(e){}}}
+var play=HTMLMediaElement.prototype.play;
+HTMLMediaElement.prototype.play=function(){
+if(!gestured){announcePaused(this);
+return Promise.reject(new DOMException("Artifact audio needs a user gesture","NotAllowedError"))}
+if(muted){remember(false);this.muted=false}
+return play.apply(this,arguments)};
+var acProtos=[];
+function guardAC(n){
+var N=window[n];if(!N||!N.prototype){return}
+if(acProtos.indexOf(N.prototype)<0){acProtos.push(N.prototype);
+var res=N.prototype.resume;
+if(typeof res==="function"){N.prototype.resume=function(){
+if(!gestured){return Promise.reject(new DOMException("Artifact audio needs a user gesture","NotAllowedError"))}
+if(muted){remember(false)}
+return res.apply(this,arguments)}}}
+var W=function(o){var c=arguments.length?new N(o):new N();
+if(!gestured){try{c.suspend()}catch(e){}}return c};
+W.prototype=N.prototype;try{window[n]=W}catch(e){}}
+guardAC("AudioContext");guardAC("webkitAudioContext");
+document.addEventListener("play",function(e){
+var el=e.target;if(el instanceof HTMLMediaElement&&!gestured){try{el.pause()}catch(err){}}},true);
+document.addEventListener("pause",function(e){
+if(e.target instanceof HTMLMediaElement&&gestured){remember(true)}},true);
+document.addEventListener("volumechange",function(e){
+var el=e.target;if(el instanceof HTMLMediaElement&&gestured){remember(el.muted||el.volume===0)}},true);
+function sweep(n){if(n&&n.querySelectorAll){var l=n.querySelectorAll("audio,video");
+for(var i=0;i<l.length;i++){harden(l[i])}}}
+new MutationObserver(function(rs){for(var i=0;i<rs.length;i++){var a=rs[i].addedNodes;
+for(var j=0;j<a.length;j++){var n=a[j];
+if(n instanceof HTMLMediaElement){harden(n)}else{sweep(n)}}}})
+.observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener("DOMContentLoaded",function(){sweep(document)});
+sweep(document)})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Swift Pedals — Mountain Bike Rental &amp; Sales in Njoro</title>
@@ -394,6 +445,53 @@
   .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
   .reveal.in{opacity:1;transform:none}
 
+  /* ---------- Adventure Rides ---------- */
+  .rides{background:var(--sand)}
+  .next-ride{
+    display:grid;grid-template-columns:1.05fr 1fr;
+    background:var(--forest);color:#fff;border-radius:22px;overflow:hidden;
+    box-shadow:0 44px 80px -52px rgba(13,20,17,.75);margin-bottom:60px;
+  }
+  .next-ride-media{position:relative;min-height:360px}
+  .next-ride-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .next-ride-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,20,17,.1),rgba(13,20,17,.6))}
+  .next-ride-badge{
+    position:absolute;top:22px;left:22px;z-index:2;background:var(--clay);color:#fff;
+    font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+    padding:9px 16px;border-radius:999px;box-shadow:0 14px 28px -14px rgba(226,96,31,.95);
+  }
+  .next-ride-body{padding:46px 44px;display:flex;flex-direction:column;justify-content:center}
+  .next-ride-kicker{font-size:.68rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--clay)}
+  .next-ride-body h3{font-size:clamp(2rem,3.6vw,2.9rem);margin:12px 0 14px;color:#fff}
+  .next-ride-occasion{font-size:.95rem;color:rgba(255,255,255,.72);margin-bottom:28px;max-width:46ch}
+  .ride-facts{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin-bottom:32px}
+  .ride-fact .lbl{display:block;font-size:.64rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:5px}
+  .ride-fact .val{font-size:.95rem;font-weight:700;line-height:1.4}
+  .next-ride-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+  .schedule-head{margin-bottom:24px}
+  .schedule-head h3{font-size:clamp(1.6rem,2.6vw,2.1rem)}
+  .schedule-head p{font-size:.94rem;color:var(--muted);margin-top:8px;max-width:56ch}
+  .schedule{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:26px}
+  .schedule-row{display:grid;grid-template-columns:1fr .9fr 1.7fr 1.3fr;gap:18px;padding:16px 28px;align-items:center;border-bottom:1px solid var(--line)}
+  .schedule-row--head{background:var(--sand);font-size:.64rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .schedule-empty{padding:38px 28px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .schedule-empty .ic{width:46px;height:46px;border-radius:13px;background:rgba(47,93,74,.1);display:grid;place-items:center;margin-bottom:4px}
+  .schedule-empty .ic svg{width:22px;height:22px;stroke:var(--moss);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .schedule-empty h4{font-size:1.3rem}
+  .schedule-empty p{font-size:.9rem;color:var(--muted);max-width:56ch}
+
+  .suggest{
+    display:flex;justify-content:space-between;align-items:center;gap:34px;flex-wrap:wrap;
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:36px 40px;position:relative;overflow:hidden;
+  }
+  .suggest::before{content:"";position:absolute;right:-130px;top:-130px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(226,96,31,.16),transparent 68%)}
+  .suggest-copy{position:relative;z-index:1;max-width:62ch}
+  .suggest-copy h3{font-size:clamp(1.5rem,2.4vw,2rem);margin:12px 0 10px}
+  .suggest-copy p{font-size:.94rem;color:var(--muted)}
+  .suggest .btn{position:relative;z-index:1}
+
   /* ---------- Responsive ---------- */
   @media(max-width:1024px){
     .about-grid,.sales-grid,.booking-grid,.visit-grid{grid-template-columns:1fr;gap:44px}
@@ -439,6 +537,18 @@
     .devbar-inner{flex-direction:column;align-items:flex-start;gap:14px}
     .devbar .btn{width:100%}
   }
+  @media(max-width:1024px){
+    .next-ride{grid-template-columns:1fr}
+    .next-ride-media{min-height:280px}
+  }
+  @media(max-width:820px){
+    .next-ride-body{padding:34px 26px}
+    .ride-facts{grid-template-columns:1fr}
+    .schedule-row{grid-template-columns:1fr 1fr;gap:6px 18px;padding:14px 20px}
+    .schedule-row--head{display:none}
+    .suggest{padding:28px 24px}
+    .suggest .btn{width:100%}
+  }
   @media(prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
     .reveal{opacity:1;transform:none}
@@ -464,6 +574,7 @@
       <a href="#sales">Bikes for Sale</a>
       <a href="#reviews">Reviews</a>
       <a href="#gallery">Gallery</a>
+      <a href="#rides">Adventure Rides</a>
       <a href="#visit">Visit</a>
     </nav>
     <div class="nav-cta">
@@ -617,7 +728,7 @@
         </li>
         <li>
           <span class="tick"><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg></span>
-          <span>Friendship &amp; teamwork<small>Respect everyone, ride responsibly, support one another \u2014 that's the rule on every ride.</small></span>
+          <span>Friendship &amp; teamwork<small>Respect everyone, ride responsibly, support one another &mdash; that's the rule on every ride.</small></span>
         </li>
       </ul>
     </div>
@@ -740,7 +851,7 @@
     <div class="section-head reveal">
       <span class="eyebrow">What we do</span>
       <h2>Ride more.<br>Worry less.</h2>
-      <p>Bike hire and sales, adventure rides, group cycling, nature exploration, friendship, fitness and new destinations \u2014 what 108 reviewers keep mentioning, in their own words.</p>
+      <p>Bike hire and sales, adventure rides, group cycling, nature exploration, friendship, fitness and new destinations &mdash; what 108 reviewers keep mentioning, in their own words.</p>
     </div>
     <div class="why-grid">
       <div class="why-card reveal">
@@ -847,6 +958,70 @@
       <div class="g-item reveal"><img src="images/photo-4.webp" alt="A group of riders fixing and checking their bikes together beside the railway line"><span>Wrenching on the trail</span></div>
       <div class="g-item reveal"><img src="images/photo-5.webp" alt="The Swift Pedals shop front with purple mountain bikes parked outside"><span>The shop at Kasten</span></div>
       <div class="g-item reveal"><img src="images/photo-1.webp" alt="Mountain bikes from the Swift Pedals fleet lined up in a row"><span>The fleet</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ADVENTURE RIDES ============ -->
+<section class="section rides" id="rides">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Adventure Rides</span>
+      <h2>Ride out with the crew</h2>
+      <p>Group rides out of the Kasten shop &mdash; the crew, the routes and the roads we ride. Here's what's next on the calendar, and how to get your own route onto it.</p>
+    </div>
+
+    <div class="next-ride reveal">
+      <div class="next-ride-media">
+        <img src="images/photo-2.webp" alt="A group of Swift Pedals riders posing with their mountain bikes on the road out of Elburgon">
+        <span class="next-ride-badge">Next adventure</span>
+      </div>
+      <div class="next-ride-body">
+        <span class="next-ride-kicker">One-off special ride</span>
+        <h3>Menengai Crater</h3>
+        <p class="next-ride-occasion">One more adventure ride before everyone breaks for the end-of-semester holidays.</p>
+        <div class="ride-facts">
+          <div class="ride-fact"><span class="lbl">Date</span><span class="val">Saturday 19 December 2026</span></div>
+          <div class="ride-fact"><span class="lbl">Start time</span><span class="val">9:00 AM</span></div>
+          <div class="ride-fact"><span class="lbl">Meeting point</span><span class="val">Swift Pedals shop</span></div>
+          <div class="ride-fact"><span class="lbl">Distance</span><span class="val">About 70 km total</span></div>
+          <div class="ride-fact"><span class="lbl">Level</span><span class="val">To be confirmed</span></div>
+        </div>
+        <div class="next-ride-actions">
+          <a class="btn btn--primary" href="https://wa.me/254758560290?text=Hi%20Swift%20Pedals%21%20I%27d%20like%20to%20join%20the%20Menengai%20Crater%20adventure%20ride%20on%20Saturday%2019%20December%202026." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20.5l1.8-5.2A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8.5 8.5c0 3.5 3 6.5 6.5 6.5"/></svg>
+            Reserve a spot
+          </a>
+          <a class="btn btn--outline-light" href="#book">Book a bike</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="schedule-head reveal">
+      <h3>Regular rides</h3>
+      <p>The recurring group rides that run through the semester.</p>
+    </div>
+    <div class="schedule reveal">
+      <div class="schedule-row schedule-row--head">
+        <span>Day</span><span>Start</span><span>Route</span><span>Distance &amp; level</span>
+      </div>
+      <div class="schedule-empty">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+        <h4>Weekly rides are being finalised</h4>
+        <p>The recurring ride days, routes and distances will be posted here as soon as they're confirmed. The Menengai Crater ride above is the next one on the calendar.</p>
+      </div>
+    </div>
+
+    <div class="suggest reveal">
+      <div class="suggest-copy">
+        <span class="eyebrow">Suggest a route</span>
+        <h3>Got a route in mind?</h3>
+        <p>Send us the road you want to ride. Riders suggest the routes, the shop picks the winning one, and it goes straight onto the schedule.</p>
+      </div>
+      <a class="btn btn--primary" href="https://wa.me/254758560290?text=Hi%20Swift%20Pedals%21%20I%27d%20like%20to%20suggest%20a%20route%20for%20an%20adventure%20ride%3A%20" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20.5l1.8-5.2A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8.5 8.5c0 3.5 3 6.5 6.5 6.5"/></svg>
+        Suggest a route
+      </a>
     </div>
   </div>
 </section>
@@ -1054,7 +1229,7 @@
       var panel = document.createElement('div');
       panel.id = 'mobilePanel';
       panel.style.cssText = 'position:fixed;inset:0;z-index:99;background:#0d1411;padding:110px 24px 40px;display:flex;flex-direction:column;gap:6px';
-      var links = [['Rentals','#rentals'],['Bikes for Sale','#sales'],['Reviews','#reviews'],['Gallery','#gallery'],['Visit','#visit'],['Book a bike','#book']];
+      var links = [['Rentals','#rentals'],['Bikes for Sale','#sales'],['Reviews','#reviews'],['Gallery','#gallery'],['Adventure Rides','#rides'],['Visit','#visit'],['Book a bike','#book']];
       links.forEach(function(l){
         var a = document.createElement('a');
         a.href = l[1];
